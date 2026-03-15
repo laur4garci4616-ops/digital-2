@@ -1,0 +1,146 @@
+/* --- RESETEO MODERNO Y MODELO DE CAJAS --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Crucial para el control de tamaños */
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; /* Fuentes más limpias */
+}
+
+body {
+    background-color: #0a0a0a; /* Fondo casi negro */
+    color: #e0e0e0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* --- CAJA PRINCIPAL (CONTENEDOR) --- */
+.tarjeta-container {
+    display: flex;
+    width: 900px;
+    height: 500px;
+    background-color: #141414; /* Gris muy oscuro */
+    border-radius: 20px; /* Bordes muy redondeados, estilo moderno */
+    overflow: hidden; /* Mantiene todo dentro de los bordes redondeados */
+    box-shadow: 0 15px 35px rgba(231, 76, 60, 0.1); /* Sombra suave con tinte rojo */
+    border: 1px solid #222; /* Borde sutil */
+    transition: transform 0.3s ease; /* Efecto suave al pasar el mouse */
+}
+
+.tarjeta-container:hover {
+    transform: translateY(-5px); /* Pequeña elevación al hacer hover */
+}
+
+/* --- MODELO DE CAJA 1: LA FOTO DE FONDO --- */
+.caja-foto {
+    flex: 1.2; /* Toma un poco más de espacio */
+    
+    /* --- INTEGRACIÓN DE LA FOTO LOCAL --- */
+    /* Asegúrate de que el archivo se llame exactamente Chris Cornell.jpg y esté en la misma carpeta */
+    background-image: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.7)), url('Chris Cornell.jpg');
+    
+    background-size: cover;
+    background-position: center;
+    position: relative; /* Para posicionar el badge dentro */
+}
+
+/* Etiqueta moderna sobre la foto */
+.badget-genero {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background-color: #e74c3c; /* Rojo vibrante */
+    color: white;
+    padding: 8px 15px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* --- MODELO DE CAJA 2: LA INFORMACIÓN --- */
+.caja-info {
+    flex: 1; /* Toma el resto del espacio */
+    padding: 50px; /* Padding generoso para un look limpio */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.titulo {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 10px;
+}
+
+.subtitulo {
+    font-size: 1.1rem;
+    color: #a0a0a0;
+    font-weight: 300;
+    margin-bottom: 20px;
+}
+
+/* Divisor moderno en rojo */
+.divisor-rojo {
+    width: 60px;
+    height: 4px;
+    background-color: #e74c3c;
+    margin-bottom: 30px;
+    border-radius: 2px;
+}
+
+.descripcion {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #ccc;
+    margin-bottom: 30px;
+    font-weight: 300;
+}
+
+/* Sección destacada con estilo de tarjeta interna */
+.seccion-destacada {
+    background-color: #1a1a1a;
+    padding: 20px;
+    border-radius: 12px;
+    border-left: 4px solid #e74c3c; /* Acento rojo a la izquierda */
+}
+
+.seccion-destacada h3 {
+    font-size: 0.9rem;
+    color: #e74c3c;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.album {
+    font-size: 1.2rem;
+    color: #fff;
+    font-weight: 600;
+}
+
+/* --- RESPONSIVE: PARA DISPOSITIVOS MÓVILES --- */
+@media (max-width: 768px) {
+    .tarjeta-container {
+        flex-direction: column; /* Apila las cajas verticalmente */
+        width: 100%;
+        height: auto;
+    }
+
+    .caja-foto {
+        height: 300px; /* Alto fijo para la foto en móvil */
+    }
+
+    .caja-info {
+        padding: 30px;
+    }
+
+    .titulo {
+        font-size: 2.2rem;
+    }
+}
